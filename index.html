@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daman Mubarik | Professional Healthcare Provider</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top right, rgba(255,215,0,0.08), transparent 30%),
+      radial-gradient(circle at bottom left, rgba(13,110,138,0.10), transparent 35%);
+      z-index:-1;
+    }
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f4fbff;
+      color:#1b2b34;
+      overflow-x:hidden;
+    }
+
+    :root{
+      --gold:#1fa67a;
+      --light:#ffffff;
+      --card:#ffffff;
+      --primary:#0d6e8a;
+      --soft:#e9f7fb;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    .container{
+      width:90%;
+      max-width:1250px;
+      margin:auto;
+    }
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:1000;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(212,175,55,0.2);
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 0;
+    }
+
+    .logo{
+      font-family:'Cinzel',serif;
+      font-size:30px;
+      color:var(--gold);
+      font-weight:700;
+      letter-spacing:2px;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+      align-items:center;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#1b2b34;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--gold);
+    }
+
+    .btn{
+      padding:14px 28px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(45deg,var(--primary),var(--gold));
+      color:black;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 0 20px rgba(212,175,55,0.4);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+      padding-top:100px;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:700px;
+      height:700px;
+      background:radial-gradient(circle,rgba(31,166,122,0.15),transparent);
+      top:-250px;
+      right:-150px;
+      border-radius:50%;
+    }
+
+    .hero-content{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:60px;
+      align-items:center;
+    }
+
+    .hero-text h1{
+      font-size:72px;
+      line-height:1.1;
+      margin-bottom:20px;
+      font-family:'Cinzel',serif;
+    }
+
+    .hero-text span{
+      color:var(--gold);
+    }
+
+    .hero-text h3{
+      font-size:26px;
+      color:var(--gold);
+      margin-bottom:20px;
+      font-weight:500;
+    }
+
+    .hero-text p{
+      color:#cfcfcf;
+      line-height:1.9;
+      margin-bottom:35px;
+      font-size:17px;
+    }
+
+    .hero-image{
+      position:relative;
+      display:flex;
+      justify-content:center;
+    }
+
+    .hero-image img{
+      width:100%;
+      max-width:430px;
+      border-radius:30px;
+      border:3px solid rgba(31,166,122,0.4);
+      box-shadow:0 0 40px rgba(31,166,122,0.25);
+    }
+
+    section{
+      padding:100px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h2{
+      font-size:50px;
+      color:var(--gold);
+      margin-bottom:15px;
+      font-family:'Cinzel',serif;
+    }
+
+    .section-title p{
+      color:#aaa;
+      max-width:700px;
+      margin:auto;
+    }
+
+    .glass{
+      background:#ffffff;
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(13,110,138,0.1);
+      border-radius:25px;
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .about-card{
+      padding:35px;
+      transition:0.4s;
+    }
+
+    .about-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px rgba(212,175,55,0.15);
+    }
+
+    .about-card h3{
+      color:var(--gold);
+      margin-bottom:20px;
+      font-size:25px;
+    }
+
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .skill-card{
+      padding:30px;
+      text-align:center;
+    }
+
+    .skill-card h3{
+      color:var(--gold);
+      margin:20px 0;
+    }
+
+    .progress{
+      height:10px;
+      width:100%;
+      background:#222;
+      border-radius:50px;
+      overflow:hidden;
+      margin-top:15px;
+    }
+
+    .progress span{
+      display:block;
+      height:100%;
+      background:linear-gradient(90deg,var(--gold),#f7d774);
+    }
+
+    .reviews{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .review-card{
+      padding:35px;
+    }
+
+    .review-card h4{
+      color:var(--gold);
+      margin-top:20px;
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .contact-card{
+      padding:30px;
+      text-align:center;
+    }
+
+    .contact-card h3{
+      color:var(--gold);
+      margin:20px 0 10px;
+    }
+
+    footer{
+      padding:40px 0;
+      border-top:1px solid rgba(212,175,55,0.15);
+      text-align:center;
+      color:#aaa;
+    }
+
+    .whatsapp{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      width:65px;
+      height:65px;
+      background:#25D366;
+      color:white;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:32px;
+      text-decoration:none;
+      box-shadow:0 0 20px rgba(37,211,102,0.6);
+      z-index:2000;
+    }
+
+    @media(max-width:900px){
+      .hero-text h1{
+        font-size:50px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="https://wa.me/923245801931" class="whatsapp" target="_blank">💬</a>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">DAMAN HEALTHCARE</div>
+
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+          <button class="btn">Hire Me</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+
+      <div class="hero-text">
+        <div style="
+          display:inline-block;
+          background:rgba(31,166,122,0.1);
+          color:var(--gold);
+          padding:10px 20px;
+          border-radius:50px;
+          margin-bottom:20px;
+          border:1px solid rgba(31,166,122,0.2);
+          font-weight:600;
+        ">
+          Professional Healthcare Provider
+        </div>
+        <h1>
+          DAMAN <span>MUBARIK</span>
+        </h1>
+
+        <h3>Certified Nursing Assistant & Healthcare Provider</h3>
+
+        <p>
+          I am a passionate and dedicated professional nurse from Daska, Pakistan.
+          With 1.5 years of nursing experience, I specialize in patient care,
+          emergency support, communication, teamwork, and healthcare management.
+          My mission is to provide compassionate care while maintaining the highest
+          professional standards in the medical field.
+        </p>
+
+        <a href="my cv .pdf" download class="btn" style="text-decoration:none; display:inline-block;">
+          Download CV
+        </a>
+      </div>
+
+      <div class="hero-image">
+        <img src="c:\Users\MM\Downloads\IMG-20260502-WA0031.jpg.jpeg" alt="Daman Mubarik">
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>About Me</h2>
+        <p>
+          Professional healthcare portfolio representing trust, compassion, patient care, and medical excellence.
+        </p>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="about-card glass">
+          <h3>👨‍⚕️ Professional Journey</h3>
+          <p>
+            I have been working in the nursing field for over 1.5 years.
+            During this journey, I developed strong clinical skills,
+            patient handling abilities, and emergency healthcare knowledge.
+          </p>
+        </div>
+
+        <div class="about-card glass">
+          <h3>🎯 Career Goals</h3>
+          <p>
+            My goal is to grow professionally in healthcare,
+            continue learning modern medical practices,
+            and provide high-quality patient care with compassion.
+          </p>
+        </div>
+
+        <div class="about-card glass">
+          <h3>🌟 Personality</h3>
+          <p>
+            Calm, responsible, professional, hardworking, and confident.
+            I believe strong communication and empathy are essential qualities of a great nurse.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-card glass" style="text-align:center;">
+          <h3>👨‍⚕️ Experience</h3>
+          <h1 style="font-size:50px; color:var(--gold); margin-top:15px;">1.5+</h1>
+          <p>Years of Nursing Experience</p>
+        </div>
+
+        <div class="about-card glass" style="text-align:center;">
+          <h3>💙 Patient Care</h3>
+          <h1 style="font-size:50px; color:var(--gold); margin-top:15px;">95%</h1>
+          <p>Patient Satisfaction</p>
+        </div>
+
+        <div class="about-card glass" style="text-align:center;">
+          <h3>🏥 Healthcare Support</h3>
+          <h1 style="font-size:50px; color:var(--gold); margin-top:15px;">24/7</h1>
+          <p>Professional Medical Assistance</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Professional Skills</h2>
+        <p>
+          Essential nursing and healthcare skills developed through practical experience.
+        </p>
+      </div>
+
+      <div class="skills">
+
+        <div class="skill-card glass">
+          <h3>Patient Care</h3>
+          <p>Advanced patient support and monitoring.</p>
+          <div class="progress"><span style="width:95%"></span></div>
+        </div>
+
+        <div class="skill-card glass">
+          <h3>Emergency Handling</h3>
+          <p>Fast response and emergency management skills.</p>
+          <div class="progress"><span style="width:88%"></span></div>
+        </div>
+
+        <div class="skill-card glass">
+          <h3>Communication</h3>
+          <p>Professional communication with patients and teams.</p>
+          <div class="progress"><span style="width:92%"></span></div>
+        </div>
+
+        <div class="skill-card glass">
+          <h3>Teamwork</h3>
+          <p>Excellent collaboration and healthcare coordination.</p>
+          <div class="progress"><span style="width:90%"></span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Professional Reviews</h2>
+        <p>
+          Testimonials representing dedication and quality healthcare services.
+        </p>
+      </div>
+
+      <div class="reviews">
+
+        <div class="review-card glass">
+          <p>
+            “Daman is highly professional, responsible, and caring.
+            His communication with patients is excellent and he always remains calm under pressure.”
+          </p>
+
+          <h4>— Dr. Noman Butt</h4>
+        </div>
+
+        <div class="review-card glass">
+          <p>
+            “One of the most hardworking and disciplined nurses I have worked with.
+            He handles patients with compassion and professionalism.”
+          </p>
+
+          <h4>— Hospital Supervisor</h4>
+        </div>
+
+        <div class="review-card glass">
+          <p>
+            “Daman has strong emergency handling skills and always maintains professional ethics.
+            A reliable healthcare professional.”
+          </p>
+
+          <h4>— Senior Medical Staff</h4>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Contact Me</h2>
+        <p>
+          Get in touch for professional healthcare opportunities and collaborations.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-card glass">
+          <h3>📞 Phone</h3>
+          <p>03245801931</p>
+        </div>
+
+        <div class="contact-card glass">
+          <h3>💬 WhatsApp</h3>
+          <p>03245801931</p>
+        </div>
+
+        <div class="contact-card glass">
+          <h3>📧 Email</h3>
+          <p>damanmubarik@gmail.com</p>
+        </div>
+
+        <div class="contact-card glass">
+          <h3>📍 Location</h3>
+          <p>Daska, Pakistan</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Why Choose Me</h2>
+        <p>
+          Combining professionalism, compassion, and modern healthcare practices.
+        </p>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="about-card glass">
+          <h3>💉 Compassionate Care</h3>
+          <p>
+            Dedicated to providing respectful and caring healthcare support for every patient.
+          </p>
+        </div>
+
+        <div class="about-card glass">
+          <h3>⚕️ Professional Ethics</h3>
+          <p>
+            Strong commitment to discipline, confidentiality, and healthcare standards.
+          </p>
+        </div>
+
+        <div class="about-card glass">
+          <h3>🚑 Emergency Support</h3>
+          <p>
+            Skilled in emergency response, patient monitoring, and teamwork under pressure.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h2 style="color:var(--gold); font-family:Cinzel,serif; margin-bottom:10px;">
+      DAMAN MUBARIK
+    </h2>
+
+    <p>Professional Healthcare Provider Portfolio</p>
+
+    <br>
+
+    <p>© 2026 All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const cards = document.querySelectorAll('.glass')
+
+      cards.forEach(card => {
+        const position = card.getBoundingClientRect().top
+
+        if(position < window.innerHeight - 50){
+          card.style.transform = 'translateY(0px)'
+          card.style.opacity = '1'
+        }
+      })
+    })
+  </script>
+
+</body>
+</html>
